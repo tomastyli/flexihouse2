@@ -23,15 +23,16 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Doprava 20 000 Kč a 100 Kč za kilometr tam i zpět, betonové patky od 50 000 Kč, montáž od 30 000 Kč, vše bez DPH. I co připravit na pozemku.">
-<link rel="preload" href="fonts/archivo2-lat-sub.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/archivo2-ext-sub.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/instrument-lat-sub.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/instrument-ext-sub.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/dum-rozlozeny-venku.webp" imagesrcset="img/dum-rozlozeny-venku-480w.webp 480w, img/dum-rozlozeny-venku-800w.webp 800w, img/dum-rozlozeny-venku-1200w.webp 1200w, img/dum-rozlozeny-venku.webp 2000w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" href="img/blender/vista-kridlo-sirka-1350w.webp" imagesrcset="img/blender/vista-kridlo-sirka-800w.webp 800w, img/blender/vista-kridlo-sirka-1350w.webp 1350w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" href="fonts/satoshi-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/flexi.css?v=53">
+<link rel="stylesheet" href="assets/domov.css?v=56">
 <link rel="stylesheet" href="assets/produkt.css?v=47">
 <link rel="stylesheet" href="assets/obsah.css?v=1">
 <link rel="stylesheet" href="assets/flexi-poradce.css?v=11">
+<link rel="stylesheet" href="assets/obsah2.css?v=5">
+<link rel="stylesheet" href="assets/dum.css?v=8">
 <style>dl,dd{margin:0}
 .dam-mist{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
   gap:clamp(24px,4vw,58px);align-items:start;margin-top:clamp(22px,3vw,34px)}
@@ -48,7 +49,7 @@
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://flexihouse.cz/#org","name":"Flexi House","url":"https://flexihouse.cz/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Flexi House","item":"https://flexihouse.cz/"},{"@type":"ListItem","position":2,"name":"Doprava a montáž"}]},{"@type":"WebPage","name":"Doprava, patky a montáž modulárního domu | Flexi House","url":"https://flexihouse.cz/doprava-a-montaz","description":"Doprava 20 000 Kč a 100 Kč za kilometr tam i zpět, betonové patky od 50 000 Kč, montáž od 30 000 Kč, vše bez DPH. I co připravit na pozemku.","inLanguage":"cs-CZ","publisher":{"@id":"https://flexihouse.cz/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Odkud se počítají kilometry?","acceptedAnswer":{"@type":"Answer","text":"Z výroby na váš pozemek, ne z nejbližšího města. Vzdálenost doplníme podle adresy, kterou nám napíšete do poptávky. V konfigurátoru si můžete zadat vlastní počet kilometrů a hned uvidíte, jak se cena posune."}},{"@type":"Question","name":"Musím nechat udělat základy?","acceptedAnswer":{"@type":"Answer","text":"Ne. Dům stojí na betonových patkách, základovou desku nepotřebuje. Patky umíme udělat, ale hotové musí být dřív, než přijede auto."}},{"@type":"Question","name":"Kdy budu vědět přesné číslo?","acceptedAnswer":{"@type":"Answer","text":"Až budeme znát adresu pozemku a přístup k němu. Patky a montáž má konfigurátor ve spodní hranici, konečnou částku potvrdíme v nabídce."}}]}]}</script>
 </head>
-<body class="ob-str">
+<body class="ob2">
 
 <header class="top">
   <div class="wrap top__in">
@@ -74,7 +75,7 @@
         <a class="md__spoust" href="/katalog" aria-expanded="false" aria-controls="md-domy">Domy</a>
       </span>
       <a href="/konfigurator">Konfigurátor</a>
-      <a href="/poptavka">Poptávka</a>
+      <a href="/cena">Ceník</a>
       <a href="/kontakt">Kontakt</a>
     </nav>
     <div class="top__end">
@@ -96,39 +97,40 @@
           <span class="kontakt__adr">Sokolovská 612, Litomyšl</span>
         </div>
       </div>
-      <a class="btn btn--sm" href="/poptavka">Chci nabídku</a>
+      <a class="btn btn--sm" href="#kontakt">Chci nabídku</a>
       <button class="burger" type="button" aria-label="Otevřít menu"><span></span></button>
     </div>
   </div>
 
   <div class="md__panel" id="md-domy">
     <div class="md__in">
+        <a class="md__dum" href="/vista">
+          <img src="/img/katalog/karta-vista-800w.webp" width="800" height="600" alt="Modulový dům Vista" loading="lazy" fetchpriority="low"
+               srcset="/img/katalog/karta-vista-480w.webp 480w, /img/katalog/karta-vista-800w.webp 800w" sizes="(max-width:1280px) 22vw, 266px">
+          <span class="md__nadpis">Modulový dům Vista</span>
+          <span class="md__sip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
+        </a>
+        <a class="md__dum" href="/tenuta">
+          <img src="/img/katalog/karta-tenuta-800w.webp" width="800" height="600" alt="Modulový dům Tenuta" loading="lazy" fetchpriority="low"
+               srcset="/img/katalog/karta-tenuta-480w.webp 480w, /img/katalog/karta-tenuta-800w.webp 800w" sizes="(max-width:1280px) 22vw, 266px">
+          <span class="md__nadpis">Modulový dům Tenuta</span>
+          <span class="md__sip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
+        </a>
         <a class="md__dum" href="/rozkladaci-dum">
-          <img src="/img/katalog/dum-800w.webp" width="800" height="433" alt="Rozkládací modulární dům s krytou terasou" loading="lazy" fetchpriority="low"
-               srcset="/img/katalog/dum-480w.webp 480w, /img/katalog/dum-800w.webp 800w" sizes="(max-width:1280px) 22vw, 266px">
+          <img src="/img/katalog/karta-dum-800w.webp" width="800" height="600" alt="Rozkládací dům s krytou terasou" loading="lazy" fetchpriority="low"
+               srcset="/img/katalog/karta-dum-480w.webp 480w, /img/katalog/karta-dum-800w.webp 800w" sizes="(max-width:1280px) 22vw, 266px">
           <span class="md__nadpis">Rozkládací dům</span>
           <span class="md__sip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
         </a>
         <a class="md__dum" href="/flexi-office">
-          <img src="/img/katalog/office-800w.webp" width="800" height="621" alt="Kancelářský kontejner" loading="lazy" fetchpriority="low"
-               srcset="/img/katalog/office-480w.webp 480w, /img/katalog/office-800w.webp 800w" sizes="(max-width:1280px) 22vw, 266px">
+          <img src="/img/katalog/karta-office-800w.webp" width="800" height="600" alt="Kancelářský kontejner" loading="lazy" fetchpriority="low"
+               srcset="/img/katalog/karta-office-480w.webp 480w, /img/katalog/karta-office-800w.webp 800w" sizes="(max-width:1280px) 22vw, 266px">
           <span class="md__nadpis">Kancelářský kontejner</span>
           <span class="md__sip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
         </a>
-        <a class="md__dum" href="/poptavka">
-          <img src="/img/katalog/bistro-800w.webp" width="800" height="510" alt="Bistro kontejner s výdejním okénkem" loading="lazy" fetchpriority="low"
-               srcset="/img/katalog/bistro-480w.webp 480w, /img/katalog/bistro-800w.webp 800w" sizes="(max-width:1280px) 22vw, 266px">
-          <span class="md__nadpis">Bistro kontejner</span>
-          <span class="md__sip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
-        </a>
-        <a class="md__dum" href="/dum-na-miru">
-          <img src="/img/katalog/namiru-800w.webp" width="800" height="571" alt="Dvoupodlažní sestava kontejnerů" loading="lazy" fetchpriority="low"
-               srcset="/img/katalog/namiru-480w.webp 480w, /img/katalog/namiru-800w.webp 800w" sizes="(max-width:1280px) 22vw, 266px">
-          <span class="md__nadpis">Dům na míru</span>
-          <span class="md__sip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
-        </a>
       <div class="md__pata">
-        <a class="link" href="/katalog">Prohlédnout celý katalog</a>
+        <a class="link" href="/dum-na-miru">Dům na míru</a>
+        <a class="link" href="/katalog">Celý katalog</a>
       </div>
     </div>
   </div>
@@ -136,41 +138,32 @@
 <div class="menu" id="menu" hidden>
   <a class="menu__link" href="/katalog">Domy</a>
   <a class="menu__link" href="/konfigurator">Konfigurátor</a>
-  <a class="menu__link" href="/poptavka">Poptávka</a>
+  <a class="menu__link" href="/cena">Ceník</a>
   <a class="menu__link" href="/kontakt">Kontakt</a>
   <div class="menu__end">
     <a class="menu__tel" href="tel:+420607321543">607 321 543<small>Dan Prokeš, prodej a nabídky</small></a>
     <a class="menu__tel" href="tel:+420730171909">730 171 909<small>Jan Prokeš, prodej, nabídky, doprava a montáž</small></a>
     <p class="menu__adr">Sokolovská 612, Litomyšl</p>
-    <a class="btn" href="/poptavka">Chci nabídku</a>
+    <a class="btn" href="#kontakt">Chci nabídku</a>
   </div>
 </div>
 <main>
 
-<section class="pr-hero">
-  <img class="pr-hero__foto" src="img/dum-rozlozeny-venku.webp" width="2000" height="1250"
-    fetchpriority="high" decoding="async"
-    alt="Náš rozložený dům usazený venku, s krytou terasou a zábradlím"
-    srcset="img/dum-rozlozeny-venku-480w.webp 480w, img/dum-rozlozeny-venku-800w.webp 800w, img/dum-rozlozeny-venku-1200w.webp 1200w, img/dum-rozlozeny-venku.webp 2000w"
-    sizes="100vw">
-  <div class="pr-hero__stin"></div>
-  <div class="hero__hlidac" aria-hidden="true"></div>
-  <div class="pr-hero__in">
-    <div class="wrap">
-      <p class="pr-hero__kde"><a href="/">Domů</a> / <span aria-current="page">Doprava a montáž</span></p>
-    </div>
-    <div class="wrap">
-      <h1>Doprava, patky a&nbsp;montáž</h1>
-      <p>Modulární dům vzniká v&nbsp;hale a&nbsp;my ho přivezeme na&nbsp;váš pozemek kdekoli v&nbsp;ČR.
-        Tohle jsou tři položky, na&nbsp;které lidé narazí až&nbsp;v&nbsp;jednání, a&nbsp;tady
-        je&nbsp;máte předem.</p>
-      <p class="pr-hero__cena">20&nbsp;000&nbsp;Kč a&nbsp;100&nbsp;Kč za&nbsp;kilometr
-        <small>Doprava a&nbsp;usazení jeřábem, bez&nbsp;DPH. Kilometry se&nbsp;počítají
-        z&nbsp;Prahy na&nbsp;váš pozemek a&nbsp;účtují se tam i&nbsp;zpět.</small></p>
-      <div class="pr-hero__go">
-        <a class="btn" href="/poptavka">Chci nezávaznou nabídku</a>
-        <a class="link" href="/konfigurator">Spočítat celou sestavu</a>
+<section class="dh-hero ob2-hero" aria-labelledby="dh-h1">
+  <div class="wrap dh-hero__in">
+    <div class="dh-hero__text">
+      <nav class="dh-kde" aria-label="Drobečková navigace"><a href="/">Domů</a><span aria-hidden="true">/</span><span aria-current="page">Doprava a montáž</span></nav>
+      <h1 id="dh-h1">Doprava, patky a&nbsp;montáž</h1>
+      <p class="dh-perex">Modulární dům vzniká v&nbsp;hale a&nbsp;my ho přivezeme na&nbsp;váš pozemek kdekoli v&nbsp;ČR. Tohle jsou tři položky, na&nbsp;které lidé narazí až&nbsp;v&nbsp;jednání, a&nbsp;tady je&nbsp;máte předem.</p>
+      <p class="dh-cena">20&nbsp;000&nbsp;Kč a&nbsp;100&nbsp;Kč za&nbsp;kilometr</p>
+      <p class="ob2-hero__pozn">Doprava a&nbsp;usazení jeřábem, bez&nbsp;DPH. Kilometry se&nbsp;počítají z&nbsp;Prahy na&nbsp;váš pozemek a&nbsp;účtují se tam i&nbsp;zpět.</p>
+      <div class="dh-akce">
+        <a class="rd-tl rd-tl--tmave" href="/poptavka">Chci nezávaznou nabídku<span class="rd-tl__sip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+        <a class="dh-odkaz" href="/konfigurator">Spočítat celou sestavu</a>
       </div>
+    </div>
+    <div class="dh-obraz dh-obraz--foto">
+      <img src="img/blender/vista-kridlo-sirka-1350w.webp" width="1350" height="844" fetchpriority="high" decoding="async" alt="Modulový dům Vista, dřevěné křídlo a terasa, vizualizace" srcset="img/blender/vista-kridlo-sirka-800w.webp 800w, img/blender/vista-kridlo-sirka-1350w.webp 1350w" sizes="(max-width:900px) 100vw, 680px">
     </div>
   </div>
 </section>
@@ -214,24 +207,18 @@
 <section class="pr-blok fh-rv" aria-labelledby="dva-h">
   <div class="wrap">
     <h2 class="pr-h" id="dva-h">Co k vám přijede</h2>
-    <p class="pr-lead">Dům se&nbsp;veze složený a&nbsp;váží zhruba 2&nbsp;000&nbsp;kg, proto ho&nbsp;na&nbsp;patky posadí jeřáb. Křídla se&nbsp;rozklopí až&nbsp;po&nbsp;usazení.</p>
+    <p class="pr-lead">Modulové domy Vista a&nbsp;Tenuta přijedou po&nbsp;modulech, jeřáb je posadí na&nbsp;patky a&nbsp;na&nbsp;místě se spojí. Rozkládací dům se veze složený na&nbsp;2,20&nbsp;×&nbsp;5,90&nbsp;m, váží zhruba 2&nbsp;000&nbsp;kg a&nbsp;křídla se rozklopí až po&nbsp;usazení.</p>
     <div class="pr-dva">
       <figure>
-        <img src="img/flexi-house-slozeny.webp" width="1400" height="788" loading="lazy" decoding="async"
-          alt="Náš dům složený na šířku 2,20 metru na pozemku, připravený k rozklopení"
-          srcset="img/flexi-house-slozeny-480w.webp 480w, img/flexi-house-slozeny-800w.webp 800w, img/flexi-house-slozeny-1200w.webp 1200w, img/flexi-house-slozeny.webp 1400w"
-          sizes="(max-width:760px) 100vw, (max-width:1280px) 46vw, 600px">
-        <figcaption><b>Takhle přijede</b><span>2,20 × 5,90 m, vejde se na běžný návěs</span></figcaption>
+        <img src="img/blender/vista-celek-sirka-1350w.webp" width="1350" height="844" loading="lazy" decoding="async" alt="Modulový dům Vista na zahradě, vizualizace" srcset="img/blender/vista-celek-sirka-800w.webp 800w, img/blender/vista-celek-sirka-1350w.webp 1350w" sizes="(max-width:760px) 100vw, 50vw">
+        <figcaption><b>Vista</b><span>tři moduly, 14,5 × 6 m, tolik plochy pod ní srovnejte</span></figcaption>
       </figure>
       <figure>
-        <img src="img/dum-rozlozeny-venku.webp" width="2000" height="1250" loading="lazy" decoding="async"
-          alt="Náš rozložený dům Flexi House s dřevěnou fasádou a krytou terasou, zvenku"
-          srcset="img/dum-rozlozeny-venku-480w.webp 480w, img/dum-rozlozeny-venku-800w.webp 800w, img/dum-rozlozeny-venku-1200w.webp 1200w, img/dum-rozlozeny-venku.webp 2000w"
-          sizes="(max-width:760px) 100vw, (max-width:1280px) 46vw, 600px">
-        <figcaption><b>Takhle stojí</b><span>6,32 × 5,90 m bez terasy, tolik plochy pod ním srovnejte</span></figcaption>
+        <img src="img/blender/tenuta-roh-sirka-1350w.webp" width="1350" height="844" loading="lazy" decoding="async" alt="Modulový dům Tenuta, pohled z rohu zahrady, vizualizace" srcset="img/blender/tenuta-roh-sirka-800w.webp 800w, img/blender/tenuta-roh-sirka-1350w.webp 1350w" sizes="(max-width:760px) 100vw, 50vw">
+        <figcaption><b>Tenuta</b><span>osm modulů, 16 × 10 m</span></figcaption>
       </figure>
     </div>
-    <p class="pr-mikro pr-dva__pozn">Obě fotky jsou naše domy, ne&nbsp;katalogové snímky. Složený v&nbsp;dekoru oranžová, rozložený v&nbsp;dekoru dřevo.</p>
+    <p class="pr-mikro pr-dva__pozn">Vizualizace modulových domů Vista a&nbsp;Tenuta. Rozložený rozkládací dům má 6,32&nbsp;×&nbsp;5,90&nbsp;m bez terasy.</p>
   </div>
 </section>
 
@@ -242,11 +229,8 @@
       co&nbsp;se&nbsp;stane, když hotová není.</p>
     <div class="dam-mist">
       <figure>
-        <img src="img/flexi-house-slozeny.webp" width="1400" height="788" loading="lazy" decoding="async"
-          alt="Náš dům složený na převoz, stojící na zpevněné ploše"
-          srcset="img/flexi-house-slozeny-480w.webp 480w, img/flexi-house-slozeny-800w.webp 800w, img/flexi-house-slozeny-1200w.webp 1200w, img/flexi-house-slozeny.webp 1400w"
-          sizes="(max-width:900px) 100vw, 46vw">
-        <figcaption>Zpevněná plocha pod domem a&nbsp;volno kolem. Bez toho jeřáb dům z&nbsp;auta nesloží.</figcaption>
+        <img src="img/blender/tenuta-celek-sirka-1350w.webp" width="1350" height="844" loading="lazy" decoding="async" alt="Modulový dům Tenuta na rovném pozemku, vizualizace" srcset="img/blender/tenuta-celek-sirka-800w.webp 800w, img/blender/tenuta-celek-sirka-1350w.webp 1350w" sizes="(max-width:760px) 100vw, 50vw">
+        <figcaption>Rovná plocha pod domem a&nbsp;volno kolem. Bez toho jeřáb dům z&nbsp;auta nesloží.</figcaption>
       </figure>
       <table class="pr-tab">
         <tbody>
@@ -289,8 +273,7 @@
   <div class="wrap">
     <p class="pr-mikro" style="margin-top:26px">Dům samotný a&nbsp;jeho vybavení najdete na&nbsp;stránce
       <a href="/rozkladaci-dum">rozkládací dům</a>, zimní provedení na&nbsp;stránce
-      <a href="/celorocni-bydleni">celoroční bydlení</a>. Krytá terasa, kterou je&nbsp;vidět
-      na&nbsp;fotkách, je&nbsp;příplatek 40&nbsp;000&nbsp;Kč bez&nbsp;DPH.</p>
+      <a href="/celorocni-bydleni">celoroční bydlení</a>. Krytá terasa u&nbsp;rozkládacího domu je&nbsp;příplatek 40&nbsp;000&nbsp;Kč bez&nbsp;DPH.</p>
     <div class="pr-pas">
       <b>100 000 až 190 000 Kč</b>
       <span>tolik k&nbsp;ceně domu přibude za&nbsp;dopravu, patky a&nbsp;montáž dohromady, bez&nbsp;DPH
@@ -325,26 +308,79 @@
   </div>
 </section>
 
-<section class="pr-cta fh-rv">
-  <img class="vyrez vyrez--obtah pr-cta__vyrez" src="img/vyrez/nas-slozeny-obtah.webp" width="620" height="507"
-    loading="lazy" decoding="async" alt="" aria-hidden="true"
-    srcset="img/vyrez/nas-slozeny-obtah-400w.webp 400w, img/vyrez/nas-slozeny-obtah-600w.webp 600w, img/vyrez/nas-slozeny-obtah.webp 620w"
-    sizes="46vw">
-  <div class="wrap pr-cta__in">
-    <div>
-      <h2 class="pr-h">Řekněte nám, kde ten pozemek je</h2>
-      <p>Napište adresu pozemku a&nbsp;to, kudy se&nbsp;k&nbsp;němu jede. Nabídku na&nbsp;dopravu,
-        patky a&nbsp;montáž pošleme do&nbsp;24&nbsp;hodin.</p>
-      <p class="pr-cta__kontakt">
-        <a href="tel:+420607321543">Dan Prokeš, 607&nbsp;321&nbsp;543</a>
-        <a href="tel:+420730171909">Jan Prokeš, 730&nbsp;171&nbsp;909</a>
-        <a href="mailto:info@flexihouse.cz">info@flexihouse.cz</a>
-      </p>
+<section class="poptat" id="kontakt" aria-labelledby="poptat-h">
+  <div class="wrap">
+    <div class="poptat__hlava fh-rv">
+      <h2 id="poptat-h">Řekněte nám, kde ten pozemek je</h2>
+      <p>Napište adresu pozemku a&nbsp;to, kudy se&nbsp;k&nbsp;němu jede. Nabídku na&nbsp;dopravu, patky a&nbsp;montáž pošleme do&nbsp;24&nbsp;hodin.</p>
     </div>
-    <div class="pr-cta__go">
-      <a class="btn" href="/poptavka">Chci nezávaznou nabídku</a>
-      <a class="btn btn--out" href="/konfigurator">Spočítat celou sestavu</a>
-      <span class="pr-mikro">Nabídka je zdarma a nezávazná.</span>
+
+    <div class="poptat__in fh-rv">
+    <div class="karta karta--form">
+      <form class="pruv" id="lead" novalidate>
+        <div class="pruv__hlava"><span class="pruv__stav">Krok <b>1</b> z 4</span><span class="pruv__pas" aria-hidden="true"><i></i></span></div>
+        <div class="pruv__k" data-k="1">
+          <p class="pruv__ot">Který dům vás zaujal?</p>
+          <div class="vol__mriz vol__mriz--6">
+            <button type="button" class="vol" data-q="dum" data-v="Modulový dům Vista" aria-pressed="false"><img src="img/katalog/karta-vista-480w.webp" width="480" height="360" alt="" loading="lazy"><span>Vista</span></button>
+            <button type="button" class="vol" data-q="dum" data-v="Modulový dům Tenuta" aria-pressed="false"><img src="img/katalog/karta-tenuta-480w.webp" width="480" height="360" alt="" loading="lazy"><span>Tenuta</span></button>
+            <button type="button" class="vol" data-q="dum" data-v="Rozkládací dům Flexi House" aria-pressed="false"><img src="img/katalog/karta-dum-480w.webp" width="480" height="360" alt="" loading="lazy"><span>Rozkládací dům</span></button>
+            <button type="button" class="vol" data-q="dum" data-v="Flexi Office" aria-pressed="false"><img src="img/katalog/karta-office-480w.webp" width="480" height="360" alt="" loading="lazy"><span>Kancelář</span></button>
+            <button type="button" class="vol" data-q="dum" data-v="Bistro kontejner" aria-pressed="false"><img src="img/katalog/karta-bistro-480w.webp" width="480" height="360" alt="" loading="lazy"><span>Bistro</span></button>
+            <button type="button" class="vol" data-q="dum" data-v="Dům na míru" aria-pressed="false"><img src="img/katalog/karta-namiru-480w.webp" width="480" height="360" alt="" loading="lazy"><span>Na míru</span></button>
+          </div>
+          <button type="button" class="pruv__nevim" data-q="dum" data-v="Nevím / poradíte" aria-pressed="false">Ještě nevím, poraďte mi</button>
+        </div>
+        <div class="pruv__k" data-k="2" hidden>
+          <p class="pruv__ot">Kdy by měl dům stát?</p>
+          <div class="pruv__volby"><button type="button" class="pruv__vol" data-q="termin" data-v="Do 3 měsíců" aria-pressed="false">Do 3 měsíců</button><button type="button" class="pruv__vol" data-q="termin" data-v="Do půl roku" aria-pressed="false">Do půl roku</button><button type="button" class="pruv__vol" data-q="termin" data-v="Do roka" aria-pressed="false">Do roka</button><button type="button" class="pruv__vol" data-q="termin" data-v="Zatím se rozhlížím" aria-pressed="false">Zatím se rozhlížím</button></div>
+        </div>
+        <div class="pruv__k" data-k="3" hidden>
+          <label class="pruv__ot" for="kam">Kam má dům přijet?</label>
+          <input class="pruv__in" id="kam" type="text" placeholder="obec nebo kraj" autocomplete="address-level2">
+          <button type="button" class="btn pruv__dal">Pokračovat</button>
+        </div>
+        <div class="pruv__k" data-k="4" hidden>
+          <p class="pruv__ot">Kam vám pošleme nabídku?</p>
+          <div class="pruv__pole">
+            <label for="name">Jméno</label><input class="pruv__in" id="name" name="name" type="text" autocomplete="name" required>
+            <label for="phone">Telefon</label><input class="pruv__in" id="phone" name="phone" type="tel" autocomplete="tel" required>
+            <label for="email">E-mail</label><input class="pruv__in" id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <button class="btn pruv__dal" type="submit" id="send">Odeslat poptávku</button>
+          <p class="pruv__pod">Nabídku pošleme do 24 hodin. Jak nakládáme s údaji, najdete v <a href="/zasady-ochrany-soukromi">zásadách ochrany soukromí</a>.</p>
+        </div>
+        <input type="hidden" name="model" id="f-model" value="Nevím / poradíte">
+        <input type="hidden" name="message" id="f-message" value="">
+        <div class="hp" aria-hidden="true"><label for="website">Nevyplňujte</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <button type="button" class="pruv__zpet" hidden>Zpět</button>
+        <p class="form__status" id="status" hidden></p>
+      </form>
+    </div>
+
+    <div class="kontblok">
+      <svg class="kontblok__znak" viewBox="9 14 46 34" aria-hidden="true"><path d="M 41 25.5 L 53 19.5 L 44 15 L 32 21 Z"/><path d="M 41 35.5 L 53 29.5 L 53 19.5 L 41 25.5 Z"/><path d="M 32 27 L 41 22.5 L 32 18 L 23 22.5 Z"/><path d="M 32 40 L 41 35.5 L 41 22.5 L 32 27 Z"/><path d="M 32 30 L 32 27 L 23 22.5 L 23 25.5 Z"/><path d="M 20 36 L 32 30 L 23 25.5 L 11 31.5 Z"/><path d="M 20 46 L 11 41.5 L 11 31.5 L 20 36 Z"/><path d="M 20 46 L 32 40 L 32 30 L 20 36 Z"/></svg>
+      <div class="kontblok__in">
+        <p class="kontblok__h">Radši zavolat?</p>
+        <dl class="kont2">
+          <div>
+            <span class="kont2__ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v2.6a2 2 0 0 1-2.2 2 19.6 19.6 0 0 1-8.5-3 19.3 19.3 0 0 1-6-6 19.6 19.6 0 0 1-3-8.6A2 2 0 0 1 3.3 2h2.6a2 2 0 0 1 2 1.7c.1 1 .3 1.9.7 2.8a2 2 0 0 1-.5 2.1L7 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
+            <dt>Dan Prokeš, prodej a nabídky</dt>
+            <dd><a href="tel:+420607321543">607 321 543</a></dd>
+          </div>
+          <div>
+            <span class="kont2__ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v2.6a2 2 0 0 1-2.2 2 19.6 19.6 0 0 1-8.5-3 19.3 19.3 0 0 1-6-6 19.6 19.6 0 0 1-3-8.6A2 2 0 0 1 3.3 2h2.6a2 2 0 0 1 2 1.7c.1 1 .3 1.9.7 2.8a2 2 0 0 1-.5 2.1L7 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
+            <dt>Jan Prokeš, doprava a montáž</dt>
+            <dd><a href="tel:+420730171909">730 171 909</a></dd>
+          </div>
+          <div>
+            <span class="kont2__ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7.5 9 6 9-6"/></svg></span>
+            <dt>Napište nám</dt>
+            <dd><a href="mailto:info@flexihouse.cz">info@flexihouse.cz</a></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
     </div>
   </div>
 </section>
@@ -376,41 +412,33 @@
       <div>
         <h3>Domy</h3>
         <ul>
+          <li><a href="/vista">Modulový dům Vista</a></li>
+          <li><a href="/tenuta">Modulový dům Tenuta</a></li>
           <li><a href="/rozkladaci-dum">Rozkládací dům</a></li>
-          <li><a href="/flexi-office">Flexi Office</a></li>
+          <li><a href="/flexi-office">Kancelářský kontejner</a></li>
           <li><a href="/dum-na-miru">Dům na míru</a></li>
-          <li><a href="/glamping">Glamping</a></li>
-          <li><a href="/katalog">Katalog</a></li>
-          <li><a href="/konfigurator">Konfigurátor</a></li>
         </ul>
       </div>
       <div>
-        <h3>Společnost</h3>
+        <h3>Informace</h3>
         <ul>
-          <li><a href="/poptavka">Poptávka</a></li>
           <li><a href="/cena">Ceník</a></li>
           <li><a href="/jak-to-probiha">Jak to probíhá</a></li>
           <li><a href="/doprava-a-montaz">Doprava a montáž</a></li>
-          <li><a href="/caste-dotazy">Časté dotazy</a></li>
           <li><a href="/stavebni-povoleni">Stavební povolení</a></li>
-          <li><a href="/celorocni-bydleni">Celoroční bydlení</a>
-            <a href="/obytny-kontejner">Obytný kontejner</a></li>
+          <li><a href="/celorocni-bydleni">Celoroční bydlení</a></li>
+          <li><a href="/obytny-kontejner">Obytný kontejner</a></li>
+          <li><a href="/glamping">Glamping</a></li>
+          <li><a href="/caste-dotazy">Časté dotazy</a></li>
         </ul>
       </div>
       <div>
-        <h3>Ke stažení</h3>
-        <ul class="foot__stah">
-          <li><span class="stah"><span class="stah__ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg></span><span class="stah__t">Technický list rozkládacího domu</span></span></li>
-          <li><span class="stah"><span class="stah__ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg></span><span class="stah__t">Katalog fasád a vybavení</span></span></li>
-          <li><span class="stah"><span class="stah__ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg></span><span class="stah__t">Příprava pozemku a přípojek</span></span></li>
-        </ul>
-        <p class="stah__pozn">Připravujeme</p>
-      </div>
-      <div>
-        <h3>Sociální sítě</h3>
+        <h3>Kontakt</h3>
         <ul>
-          <li><a href="https://www.facebook.com/profile.php?id=61593950803170" target="_blank" rel="noopener">Facebook</a></li>
-          <li><a href="https://www.instagram.com/flexihouse.cz/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="tel:+420607321543">607 321 543</a></li>
+          <li><a href="mailto:info@flexihouse.cz">info@flexihouse.cz</a></li>
+          <li><a href="/kontakt">Showroom v Litomyšli</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61593950803170" target="_blank" rel="noopener">Facebook</a> a <a href="https://www.instagram.com/flexihouse.cz/" target="_blank" rel="noopener">Instagram</a></li>
         </ul>
       </div>
     </div>
@@ -421,5 +449,300 @@
 <script src="assets/cookies.js?v=13" defer></script>
 <script src="assets/flexi.js?v=26" defer></script>
 <script src="assets/flexi-poradce.js?v=10" defer></script>
+<script>
+(function(){
+  var f = document.getElementById('lead');
+  if (f) {
+    var st = document.getElementById('status'), btn = document.getElementById('send');
+    var ukaz = function(msg, stav){ st.hidden = false; st.textContent = msg; st.setAttribute('data-state', stav); };
+    f.addEventListener('submit', async function(e){
+      e.preventDefault();
+      var d = Object.fromEntries(new FormData(f).entries());
+      if (!d.name.trim() || !d.phone.trim() || !d.email.trim()) { ukaz('Vyplňte prosím jméno, telefon a e-mail.', 'err'); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { ukaz('Zkontrolujte prosím e-mail.', 'err'); return; }
+      btn.disabled = true; var popis = btn.textContent; btn.textContent = 'Odesílám…';
+      ukaz('Odesíláme poptávku.', 'ok');
+      try {
+        d.vstup = window.fhVstup ? fhVstup() : '';
+        var r = await fetch('/api/send-lead', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(d)});
+        var j = await r.json().catch(function(){ return {}; });
+        if (r.ok && j.ok) {
+          if (window.gtag) gtag('event','generate_lead',{form:'doprava-a-montaz', value:1});
+          if (window.fhPixel) window.fhPixel('generate_lead',{form:'doprava-a-montaz'});
+          f.innerHTML = '<div class="done"><h2>Máme to</h2><p>Poptávku jsme přijali a ozveme se do 24 hodin. Potvrzení jsme poslali i na váš e-mail.</p><a class="btn btn--out" href="/katalog">Prohlédnout domy</a></div>';
+          return;
+        }
+        ukaz(j.error || 'Odeslání se nepovedlo. Zavolejte prosím na 607 321 543.', 'err');
+      } catch (err) {
+        ukaz('Odeslání se nepovedlo. Zavolejte prosím na 607 321 543.', 'err');
+      }
+      btn.disabled = false; btn.textContent = popis;
+    });
+  }
+
+
+
+
+
+
+  (function () {
+  var claim = document.querySelector('.claim');
+  if (!claim) return;
+  var uzke = matchMedia('(max-width:640px)');
+  var klid = matchMedia('(prefers-reduced-motion: reduce)');
+  var ceka = false, vidi = false;
+
+  new IntersectionObserver(function (z) { vidi = z[0].isIntersecting; if (vidi) posun(); },
+    { rootMargin: '80px' }).observe(claim);
+
+  function posun() {
+    ceka = false;
+    if (!uzke.matches || klid.matches) { claim.style.backgroundPosition = ''; return; }
+    var r = claim.getBoundingClientRect();
+    var pruchod = (innerHeight - r.top) / (innerHeight + r.height);
+    claim.style.backgroundPosition = '50% ' + (18 + Math.max(0, Math.min(1, pruchod)) * 64).toFixed(1) + '%';
+  }
+  addEventListener('scroll', function () {
+    if (ceka || !vidi) return;
+    ceka = true; requestAnimationFrame(posun);
+  }, { passive: true });
+  addEventListener('resize', posun, { passive: true });
+  posun();
+})();
+
+(function () {
+  var sekce = document.querySelector('.zaver');
+  var foto = sekce && sekce.querySelector('.zaver__foto');
+  if (!foto) return;
+  var klid = matchMedia('(prefers-reduced-motion: reduce)');
+  var ceka = false, vidi = false;
+
+  new IntersectionObserver(function (z) { vidi = z[0].isIntersecting; if (vidi) posun(); },
+    { rootMargin: '120px' }).observe(sekce);
+
+  function posun() {
+    ceka = false;
+    if (klid.matches) { foto.style.transform = ''; return; }
+    var r = sekce.getBoundingClientRect();
+    var pruchod = (innerHeight - r.top) / (innerHeight + r.height);
+    var dojezd = foto.offsetHeight - sekce.offsetHeight;
+    if (dojezd <= 0) { foto.style.transform = 'translate3d(0,0,0)'; return; }
+    foto.style.transform = 'translate3d(0,' + (-dojezd * (1 - Math.max(0, Math.min(1, pruchod)))).toFixed(1) + 'px,0)';
+  }
+  addEventListener('scroll', function () {
+    if (ceka || !vidi) return;
+    ceka = true; requestAnimationFrame(posun);
+  }, { passive: true });
+  addEventListener('resize', posun, { passive: true });
+  posun();
+})();
+
+var pas = document.getElementById('pasfoto-pas');
+  if (pas) {
+    var puvodni = [].slice.call(pas.children);
+    var pocet = puvodni.length;
+    var klid = matchMedia('(prefers-reduced-motion: reduce)');
+    var stopa = document.getElementById('pasfoto-stopa');
+    var bezec = stopa ? stopa.firstElementChild : null;
+    var sirkaSady = 0, stojiDo = 0, casovac = null;
+    var PRODLEVA = 3800;   // jak dlouho stojí na jedné fotce
+
+    puvodni.forEach(function (k) {
+      var c = k.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      [].forEach.call(c.querySelectorAll('img'), function (i) { i.alt = ''; });
+      pas.appendChild(c);
+    });
+
+    function sirka(i) { return puvodni[i].getBoundingClientRect().width; }
+    function odsazeni(i) { var s = 0; for (var j = 0; j < i; j++) s += sirka(j); return s; }
+    function zmerSadu() { sirkaSady = odsazeni(pocet); }
+
+    function indexTed() {
+      if (!sirkaSady) return 0;
+      var x = ((pas.scrollLeft % sirkaSady) + sirkaSady) % sirkaSady;
+      var beh = 0;
+      for (var i = 0; i < pocet; i++) {
+        var w = sirka(i);
+        if (x < beh + w / 2) return i;
+        beh += w;
+      }
+      return pocet - 1;
+    }
+
+    function srovnej() {
+      if (sirkaSady && pas.scrollLeft >= sirkaSady - 1) pas.scrollLeft -= sirkaSady;
+      else if (pas.scrollLeft < 0) pas.scrollLeft += sirkaSady;
+    }
+
+    function jdi(kam, hladce) {
+      var lap = Math.floor(pas.scrollLeft / sirkaSady) * sirkaSady;
+      pas.scrollTo({ left: lap + kam, behavior: (hladce && !klid.matches) ? 'smooth' : 'auto' });
+      setTimeout(function () { srovnej(); posunBezec(); }, 800);
+    }
+
+    function posun(smer) {
+      if (!sirkaSady) zmerSadu();
+      if (!sirkaSady) return;
+      var i = indexTed() + smer;
+      if (i < 0) { pas.scrollLeft += sirkaSady; i = pocet - 1; }
+      jdi(odsazeni(i), true);
+    }
+
+    function posunBezec() {
+      if (!bezec || !sirkaSady) return;
+      var celek = stopa.getBoundingClientRect().width;
+      var sirkaBezce = Math.max(24, Math.min(celek, celek * pas.clientWidth / sirkaSady));
+      var x = ((pas.scrollLeft % sirkaSady) + sirkaSady) % sirkaSady;
+      bezec.style.width = sirkaBezce + 'px';
+      bezec.style.transform = 'translateX(' + (x / sirkaSady) * (celek - sirkaBezce) + 'px)';
+    }
+
+    function pozdrz() { stojiDo = performance.now() + 6000; }
+
+    function tik() {
+      var stoji = pas.matches(':hover') || pas.contains(document.activeElement);
+      if (stoji || document.hidden || performance.now() < stojiDo) return;
+      posun(1);
+    }
+
+    [].forEach.call(document.querySelectorAll('.pasfoto__sip'), function (b) {
+      b.addEventListener('click', function () { pozdrz(); posun(+b.dataset.smer); });
+    });
+
+    pas.addEventListener('scroll', posunBezec, { passive: true });
+    ['pointerdown', 'wheel', 'touchstart'].forEach(function (u) {
+      pas.addEventListener(u, pozdrz, { passive: true });
+    });
+
+    window.addEventListener('resize', function () { zmerSadu(); posunBezec(); });
+    window.addEventListener('load', function () { zmerSadu(); posunBezec(); });
+    zmerSadu(); posunBezec();
+    if (!klid.matches) casovac = setInterval(tik, PRODLEVA);
+  }
+
+  var rada = document.querySelector('.cesta__rada');
+  if (rada) {
+    var oko = new IntersectionObserver(function (z) {
+      z.forEach(function (v) {
+        if (!v.isIntersecting) return;
+        rada.dataset.jede = '1';
+        oko.disconnect();
+      });
+    }, { threshold: 0.45 });
+    oko.observe(rada);
+  }
+
+
+  var ram = document.getElementById('vyuz-ram');
+  if (ram) {
+    var snimky = [].slice.call(ram.querySelectorAll('.vyuz__snimek'));
+    var tecky = [].slice.call(document.querySelectorAll('.vyuz__tecka'));
+    var klidV = matchMedia('(prefers-reduced-motion: reduce)');
+    var kde = 0, stojiDo = 0;
+
+    function ukaz(i) {
+      kde = (i + snimky.length) % snimky.length;
+      snimky.forEach(function (s, n) { s.hidden = n !== kde; });
+      tecky.forEach(function (t, n) {
+        if (n === kde) t.setAttribute('aria-current', 'true');
+        else t.removeAttribute('aria-current');
+      });
+    }
+    tecky.forEach(function (t, i) {
+      t.addEventListener('click', function () { stojiDo = performance.now() + 9000; ukaz(i); });
+    });
+    if (!klidV.matches) setInterval(function () {
+      if (document.hidden || performance.now() < stojiDo) return;
+      if (ram.matches(':hover')) return;
+      ukaz(kde + 1);
+    }, 4200);
+  }
+
+
+  var n = document.getElementById('novinky');
+  if (n) n.addEventListener('submit', async function(e){
+    e.preventDefault();
+    var stav = document.getElementById('nl-stav');
+    var mail = n.querySelector('#nl-email');
+    stav.hidden = false;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim())) {
+      stav.dataset.state = 'err';
+      stav.textContent = 'Zkontrolujte prosím e-mail, chybí v něm zavináč nebo tečka v doméně.';
+      mail.focus();
+      return;
+    }
+    var b = n.querySelector('button');
+    b.disabled = true;
+    try {
+      var r = await fetch('/api/newsletter', {method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({email: mail.value.trim(), website: n.querySelector('#nl-web').value})});
+      var d = await r.json();
+      if (d.ok) {
+        delete stav.dataset.state;
+        stav.textContent = 'Hotovo, máme vás v seznamu. První zprávu pošleme, až bude co ukázat.';
+        n.reset();
+      } else {
+        stav.dataset.state = 'err';
+        stav.textContent = d.error || 'Přihlášení se nepovedlo, zkuste to prosím znovu.';
+      }
+    } catch (err) {
+      stav.dataset.state = 'err';
+      stav.textContent = 'Přihlášení se nepovedlo, zkuste to prosím znovu.';
+    }
+    b.disabled = false;
+  });
+})();
+</script>
+<script>
+(function () {
+  var f = document.getElementById('lead');
+  if (!f) return;
+  var kroky = [].slice.call(f.querySelectorAll('.pruv__k'));
+  var stav = f.querySelector('.pruv__stav b');
+  var pas = f.querySelector('.pruv__pas i');
+  var zpet = f.querySelector('.pruv__zpet');
+  var kam = document.getElementById('kam');
+  var odp = {};
+  var akt = 1;
+  try { odp = JSON.parse(localStorage.getItem('fh-pruvodce2') || '{}'); } catch (e) {}
+  var uloz = function () {
+    try { localStorage.setItem('fh-pruvodce2', JSON.stringify(odp)); } catch (e) {}
+    document.getElementById('f-model').value = odp.dum || 'Nevím / poradíte';
+    var r = function (t, k) { return t + ': ' + (odp[k] || 'neuvedeno'); };
+    document.getElementById('f-message').value = [r('Termín', 'termin'), r('Kam', 'kam')].join('\n');
+  };
+  var ukaz = function (n) {
+    akt = n;
+    kroky.forEach(function (k) { k.hidden = +k.dataset.k !== n; });
+    stav.textContent = n;
+    pas.style.width = (n / kroky.length * 100) + '%';
+    zpet.hidden = n === 1;
+    var prvni = kroky[n - 1].querySelector('input:not([type=hidden])');
+    if (prvni && n > 1) prvni.focus({ preventScroll: true });
+  };
+  f.querySelectorAll('[data-q]').forEach(function (b) {
+    if (odp[b.dataset.q] === b.dataset.v) b.setAttribute('aria-pressed', 'true');
+    b.addEventListener('click', function () {
+      odp[b.dataset.q] = b.dataset.v;
+      f.querySelectorAll('[data-q="' + b.dataset.q + '"]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      uloz();
+      setTimeout(function () { ukaz(akt + 1); }, 160);
+    });
+  });
+  if (odp.kam) kam.value = odp.kam;
+  kam.addEventListener('input', function () { odp.kam = kam.value.trim(); uloz(); });
+  kam.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); ukaz(4); } });
+  f.querySelector('[data-k="3"] .pruv__dal').addEventListener('click', function () { ukaz(4); });
+  zpet.addEventListener('click', function () { if (akt > 1) ukaz(akt - 1); });
+  if (f.dataset.dum) {
+    odp.dum = f.dataset.dum;
+    f.querySelectorAll('[data-q="dum"]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.v === odp.dum)); });
+  }
+  uloz();
+  ukaz(f.dataset.dum ? 2 : 1);
+
+})();
+</script>
 </body>
 </html>

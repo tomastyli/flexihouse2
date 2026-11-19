@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="assets/flexi.css?v=53">
 <link rel="stylesheet" href="assets/domov.css?v=56">
 <link rel="stylesheet" href="assets/flexi-poradce.css?v=11">
-<link rel="stylesheet" href="assets/dum.css?v=7">
+<link rel="stylesheet" href="assets/dum.css?v=8">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Flexi House","item":"https://flexihouse.cz/"},{"@type":"ListItem","position":2,"name":"Katalog"}]},{"@type":"WebPage","name":"Katalog modulových domů | Flexi House","url":"https://flexihouse.cz/katalog","description":"Čtyři modely: rozkládací dům od 399 000 Kč bez DPH, kancelářský kontejner skladem od 100 000 Kč bez DPH, bistro kontejner a dům na míru podle zadání.","inLanguage":"cs-CZ","publisher":{"@type":"Organization","name":"WINstores, s.r.o."}},{"@type":"ItemList","name":"Katalog domů Flexi House","itemListOrder":"https://schema.org/ItemListOrderAscending","numberOfItems":2,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Product","@id":"https://flexihouse.cz/rozkladaci-dum#product","name":"Rozkládací dům Flexi House","url":"https://flexihouse.cz/rozkladaci-dum","image":"https://flexihouse.cz/img/dum-rozlozeny-venku.webp","description":"Rozkládací modulární dům, zhruba 30 m², rozloženo 6,32 × 5,90 m, dvě ložnice, obývací prostor s kuchyňským koutem a koupelna. Přijede složený na šířku 2,20 m a na místě se rozklopí. Cena je za hrubou stavbu bez DPH.","brand":{"@type":"Brand","name":"Flexi House"},"sku":"FH-ROZKLADACI","offers":{"@type":"AggregateOffer","url":"https://flexihouse.cz/rozkladaci-dum","lowPrice":"399000","highPrice":"704600","priceCurrency":"CZK","availability":"https://schema.org/PreOrder","itemCondition":"https://schema.org/NewCondition","offerCount":1,"seller":{"@type":"Organization","name":"WINstores, s.r.o."},"valueAddedTaxIncluded":false}}},{"@type":"ListItem","position":2,"item":{"@type":"Product","@id":"https://flexihouse.cz/flexi-office#product","name":"Flexi Office, kancelářský kontejner","url":"https://flexihouse.cz/flexi-office","image":"https://flexihouse.cz/img/flexi-office.webp","description":"Hotový kancelářský kontejner v bílém provedení s tmavým rámem. Deset kusů skladem, odjíždí během několika dní od objednávky. Kupní cena bez DPH.","brand":{"@type":"Brand","name":"Flexi House"},"sku":"FH-OFFICE","offers":{"@type":"AggregateOffer","url":"https://flexihouse.cz/flexi-office","lowPrice":"100000","highPrice":"100000","priceCurrency":"CZK","offerCount":10,"availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","seller":{"@type":"Organization","name":"WINstores, s.r.o."},"valueAddedTaxIncluded":false}}}]}]}
 </script>
@@ -59,6 +59,8 @@
         <a class="md__spoust" href="/katalog" aria-expanded="false" aria-controls="md-domy">Domy</a>
       </span>
       <a href="/konfigurator">Konfigurátor</a>
+      <a href="/cena">Ceník</a>
+      <a href="/kontakt">Kontakt</a>
     </nav>
     <div class="top__end">
       <div class="kontakt">
@@ -86,32 +88,33 @@
 
   <div class="md__panel" id="md-domy">
     <div class="md__in">
+        <a class="md__dum" href="/vista">
+          <img src="/img/katalog/karta-vista-800w.webp" width="800" height="600" alt="Modulový dům Vista" loading="lazy" fetchpriority="low"
+               srcset="/img/katalog/karta-vista-480w.webp 480w, /img/katalog/karta-vista-800w.webp 800w" sizes="(max-width:1280px) 22vw, 266px">
+          <span class="md__nadpis">Modulový dům Vista</span>
+          <span class="md__sip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
+        </a>
+        <a class="md__dum" href="/tenuta">
+          <img src="/img/katalog/karta-tenuta-800w.webp" width="800" height="600" alt="Modulový dům Tenuta" loading="lazy" fetchpriority="low"
+               srcset="/img/katalog/karta-tenuta-480w.webp 480w, /img/katalog/karta-tenuta-800w.webp 800w" sizes="(max-width:1280px) 22vw, 266px">
+          <span class="md__nadpis">Modulový dům Tenuta</span>
+          <span class="md__sip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
+        </a>
         <a class="md__dum" href="/rozkladaci-dum">
-          <img src="/img/katalog/dum-800w.webp" width="800" height="433" alt="Rozkládací modulární dům s krytou terasou" loading="lazy" fetchpriority="low"
-               srcset="/img/katalog/dum-480w.webp 480w, /img/katalog/dum-800w.webp 800w" sizes="(max-width:1280px) 22vw, 266px">
+          <img src="/img/katalog/karta-dum-800w.webp" width="800" height="600" alt="Rozkládací dům s krytou terasou" loading="lazy" fetchpriority="low"
+               srcset="/img/katalog/karta-dum-480w.webp 480w, /img/katalog/karta-dum-800w.webp 800w" sizes="(max-width:1280px) 22vw, 266px">
           <span class="md__nadpis">Rozkládací dům</span>
           <span class="md__sip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
         </a>
         <a class="md__dum" href="/flexi-office">
-          <img src="/img/katalog/office-800w.webp" width="800" height="621" alt="Kancelářský kontejner" loading="lazy" fetchpriority="low"
-               srcset="/img/katalog/office-480w.webp 480w, /img/katalog/office-800w.webp 800w" sizes="(max-width:1280px) 22vw, 266px">
+          <img src="/img/katalog/karta-office-800w.webp" width="800" height="600" alt="Kancelářský kontejner" loading="lazy" fetchpriority="low"
+               srcset="/img/katalog/karta-office-480w.webp 480w, /img/katalog/karta-office-800w.webp 800w" sizes="(max-width:1280px) 22vw, 266px">
           <span class="md__nadpis">Kancelářský kontejner</span>
           <span class="md__sip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
         </a>
-        <a class="md__dum" href="/vista">
-          <img src="/img/katalog/vista-800w.webp" width="800" height="312" alt="Modulový dům Vista" loading="lazy" fetchpriority="low"
-               srcset="/img/katalog/vista-480w.webp 480w, /img/katalog/vista-800w.webp 800w" sizes="(max-width:1280px) 22vw, 266px">
-          <span class="md__nadpis">Modulový dům Vista</span>
-          <span class="md__sip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
-        </a>
-        <a class="md__dum" href="/dum-na-miru">
-          <img src="/img/katalog/namiru-800w.webp" width="800" height="571" alt="Dvoupodlažní sestava kontejnerů" loading="lazy" fetchpriority="low"
-               srcset="/img/katalog/namiru-480w.webp 480w, /img/katalog/namiru-800w.webp 800w" sizes="(max-width:1280px) 22vw, 266px">
-          <span class="md__nadpis">Dům na míru</span>
-          <span class="md__sip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
-        </a>
       <div class="md__pata">
-        <a class="link" href="/katalog">Prohlédnout celý katalog</a>
+        <a class="link" href="/dum-na-miru">Dům na míru</a>
+        <a class="link" href="/katalog">Celý katalog</a>
       </div>
     </div>
   </div>
@@ -120,6 +123,8 @@
 <div class="menu" id="menu" hidden>
   <a class="menu__link" href="/katalog">Domy</a>
   <a class="menu__link" href="/konfigurator">Konfigurátor</a>
+  <a class="menu__link" href="/cena">Ceník</a>
+  <a class="menu__link" href="/kontakt">Kontakt</a>
   <div class="menu__end">
     <a class="menu__tel" href="tel:+420607321543">607 321 543<small>Dan Prokeš, prodej a nabídky</small></a>
     <a class="menu__tel" href="tel:+420730171909">730 171 909<small>Jan Prokeš, prodej, nabídky, doprava a montáž</small></a>
@@ -130,67 +135,58 @@
 
 
 <main>
-<section class="wrap vyber dh-katalog" aria-labelledby="domy-h">
+<section class="wrap dh-katalog" aria-labelledby="domy-h">
   <nav class="dh-kde" aria-label="Drobečková navigace"><a href="/">Domů</a><span aria-hidden="true">/</span><span aria-current="page">Katalog</span></nav>
   <h1 class="fh-rv" id="domy-h">Katalog domů</h1>
   <p class="dh-perex fh-rv">Od kanceláře na&nbsp;zahradu po&nbsp;bungalov pro&nbsp;velkou rodinu. Všechny vzniknou v&nbsp;hale a&nbsp;přijedou k&nbsp;vám hotové.</p>
-  <div class="vyber__obal">
-  <div class="vyber__rada">
-    <a class="dum fh-rv" href="/vista">
-      <img src="img/katalog/karta-vista-800w.webp" width="800" height="600" alt="Modulový dům Vista, tři moduly do tvaru L s terasou" loading="lazy"
-           srcset="img/katalog/karta-vista-480w.webp 480w, img/katalog/karta-vista-800w.webp 800w, img/katalog/karta-vista-1200w.webp 1200w"
-           sizes="(max-width:700px) 46vw, 380px">
-      <h2>Modulový dům Vista</h2>
-      <span class="dum__co">Dům do tvaru L s terasou</span>
-      <span class="dum__cena">cena na poptávku</span>
-      <span class="dum__sip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
+  <div class="kat-velke">
+    <a class="kat-v fh-rv" href="/vista">
+      <span class="kat-v__foto"><img src="img/blender/vista-celek-sirka-1350w.webp" width="1350" height="844" alt="Modulový dům Vista na zahradě, vizualizace" fetchpriority="high" decoding="async"
+           srcset="img/blender/vista-celek-sirka-800w.webp 800w, img/blender/vista-celek-sirka-1350w.webp 1350w" sizes="(max-width:800px) 100vw, 580px"></span>
+      <span class="kat-v__pod">
+        <span class="kat-v__text"><h2>Modulový dům Vista</h2><span class="kat-v__fakta">2+kk, 39&nbsp;m² a&nbsp;terasa 31&nbsp;m²</span><span class="kat-v__cena">cena na poptávku</span></span>
+        <span class="dum__sip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
+      </span>
     </a>
-    <a class="dum fh-rv" href="/tenuta">
-      <img src="img/katalog/karta-tenuta-800w.webp" width="800" height="600" alt="Modulový dům Tenuta, osm modulů do tvaru L s terasou" loading="lazy"
-           srcset="img/katalog/karta-tenuta-480w.webp 480w, img/katalog/karta-tenuta-800w.webp 800w, img/katalog/karta-tenuta-1200w.webp 1200w"
-           sizes="(max-width:700px) 46vw, 380px">
-      <h2>Modulový dům Tenuta</h2>
-      <span class="dum__co">Velký bungalov 5+kk s terasou</span>
-      <span class="dum__cena">cena na poptávku</span>
-      <span class="dum__sip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
-    </a>
-    <a class="dum fh-rv" href="/rozkladaci-dum">
-      <img src="img/katalog/karta-dum-800w.webp" width="800" height="600" alt="Rozkládací modulární dům s krytou terasou" loading="lazy"
-           srcset="img/katalog/karta-dum-480w.webp 480w, img/katalog/karta-dum-800w.webp 800w, img/katalog/karta-dum-1200w.webp 1200w"
-           sizes="(max-width:700px) 46vw, 380px">
-      <h2>Rozkládací dům</h2>
-      <span class="dum__co">Přijede složený, rozloží se na místě</span>
-      <span class="dum__cena">od 399 000 Kč bez DPH</span>
-      <span class="dum__sip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
-    </a>
-    <a class="dum fh-rv" href="/flexi-office">
-      <img src="img/katalog/karta-office-800w.webp" width="800" height="600" alt="Kancelářský kontejner, bílý kvádr s tmavým rámem" loading="lazy"
-           srcset="img/katalog/karta-office-480w.webp 480w, img/katalog/karta-office-800w.webp 800w, img/katalog/karta-office-1200w.webp 1200w"
-           sizes="(max-width:700px) 46vw, 380px">
-      <h2>Kancelářský kontejner</h2>
-      <span class="dum__co">Skladem, odjíždí za pár dní</span>
-      <span class="dum__cena">od 100 000 Kč bez DPH</span>
-      <span class="dum__sip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
-    </a>
-    <a class="dum fh-rv" href="/katalog#kontakt">
-      <img src="img/katalog/karta-bistro-800w.webp" width="800" height="600" alt="Bistro kontejner s výklopným výdejním okénkem" loading="lazy"
-           srcset="img/katalog/karta-bistro-480w.webp 480w, img/katalog/karta-bistro-800w.webp 800w, img/katalog/karta-bistro-1200w.webp 1200w"
-           sizes="(max-width:700px) 46vw, 380px">
-      <h2>Bistro kontejner</h2>
-      <span class="dum__co">Výdejní okénko a pult, zbytek podle vás</span>
-      <span class="dum__cena">cena podle zadání</span>
-      <span class="dum__sip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
-    </a>
-    <a class="dum fh-rv" href="/dum-na-miru">
-      <img src="img/katalog/karta-namiru-800w.webp" width="800" height="600" alt="Dvoupodlažní sestava kontejnerů s venkovním schodištěm" loading="lazy"
-           srcset="img/katalog/karta-namiru-480w.webp 480w, img/katalog/karta-namiru-800w.webp 800w, img/katalog/karta-namiru-1200w.webp 1200w"
-           sizes="(max-width:700px) 46vw, 380px">
-      <h2>Dům na míru</h2>
-      <span class="dum__co">Sestavíme podle vašeho zadání</span>
-      <span class="dum__cena">cena individuálně</span>
-      <span class="dum__sip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
+    <a class="kat-v fh-rv" href="/tenuta">
+      <span class="kat-v__foto"><img src="img/blender/tenuta-celek-sirka-1350w.webp" width="1350" height="844" alt="Modulový dům Tenuta na zahradě, vizualizace" fetchpriority="high" decoding="async"
+           srcset="img/blender/tenuta-celek-sirka-800w.webp 800w, img/blender/tenuta-celek-sirka-1350w.webp 1350w" sizes="(max-width:800px) 100vw, 580px"></span>
+      <span class="kat-v__pod">
+        <span class="kat-v__text"><h2>Modulový dům Tenuta</h2><span class="kat-v__fakta">5+kk, 106&nbsp;m² a&nbsp;terasa 38&nbsp;m²</span><span class="kat-v__cena">cena na poptávku</span></span>
+        <span class="dum__sip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
+      </span>
     </a>
   </div>
+  <h2 class="kat-dalsi fh-rv">Další z&nbsp;nabídky</h2>
+  <div class="kat-male">
+    <a class="kat-m fh-rv" href="/rozkladaci-dum">
+      <span class="kat-m__foto"><img src="img/katalog/karta-dum-800w.webp" width="800" height="600" alt="Rozkládací modulární dům s krytou terasou" loading="lazy" decoding="async"
+           srcset="img/katalog/karta-dum-480w.webp 480w, img/katalog/karta-dum-800w.webp 800w" sizes="(max-width:800px) 46vw, 280px"></span>
+      <h3>Rozkládací dům</h3>
+      <span class="kat-m__co">Přijede složený, rozloží se na místě</span>
+      <span class="kat-m__cena">od 399 000 Kč bez DPH</span>
+    </a>
+    <a class="kat-m fh-rv" href="/flexi-office">
+      <span class="kat-m__foto"><img src="img/katalog/karta-office-800w.webp" width="800" height="600" alt="Kancelářský kontejner, bílý kvádr s tmavým rámem" loading="lazy" decoding="async"
+           srcset="img/katalog/karta-office-480w.webp 480w, img/katalog/karta-office-800w.webp 800w" sizes="(max-width:800px) 46vw, 280px"></span>
+      <h3>Kancelářský kontejner</h3>
+      <span class="kat-m__co">Skladem, odjíždí za pár dní</span>
+      <span class="kat-m__cena">od 100 000 Kč bez DPH</span>
+    </a>
+    <a class="kat-m fh-rv" href="/katalog#kontakt">
+      <span class="kat-m__foto"><img src="img/katalog/karta-bistro-800w.webp" width="800" height="600" alt="Bistro kontejner s výklopným výdejním okénkem" loading="lazy" decoding="async"
+           srcset="img/katalog/karta-bistro-480w.webp 480w, img/katalog/karta-bistro-800w.webp 800w" sizes="(max-width:800px) 46vw, 280px"></span>
+      <h3>Bistro kontejner</h3>
+      <span class="kat-m__co">Výdejní okénko a pult, zbytek podle vás</span>
+      <span class="kat-m__cena">cena podle zadání</span>
+    </a>
+    <a class="kat-m fh-rv" href="/dum-na-miru">
+      <span class="kat-m__foto"><img src="img/katalog/karta-namiru-800w.webp" width="800" height="600" alt="Dvoupodlažní sestava kontejnerů s venkovním schodištěm" loading="lazy" decoding="async"
+           srcset="img/katalog/karta-namiru-480w.webp 480w, img/katalog/karta-namiru-800w.webp 800w" sizes="(max-width:800px) 46vw, 280px"></span>
+      <h3>Dům na míru</h3>
+      <span class="kat-m__co">Sestavíme podle vašeho zadání</span>
+      <span class="kat-m__cena">cena individuálně</span>
+    </a>
   </div>
 </section>
 <section class="cesta" aria-labelledby="cesta-h">
@@ -344,6 +340,10 @@
           <li><a href="/cena">Ceník</a></li>
           <li><a href="/jak-to-probiha">Jak to probíhá</a></li>
           <li><a href="/doprava-a-montaz">Doprava a montáž</a></li>
+          <li><a href="/stavebni-povoleni">Stavební povolení</a></li>
+          <li><a href="/celorocni-bydleni">Celoroční bydlení</a></li>
+          <li><a href="/obytny-kontejner">Obytný kontejner</a></li>
+          <li><a href="/glamping">Glamping</a></li>
           <li><a href="/caste-dotazy">Časté dotazy</a></li>
         </ul>
       </div>
@@ -352,6 +352,7 @@
         <ul>
           <li><a href="tel:+420607321543">607 321 543</a></li>
           <li><a href="mailto:info@flexihouse.cz">info@flexihouse.cz</a></li>
+          <li><a href="/kontakt">Showroom v Litomyšli</a></li>
           <li><a href="https://www.facebook.com/profile.php?id=61593950803170" target="_blank" rel="noopener">Facebook</a> a <a href="https://www.instagram.com/flexihouse.cz/" target="_blank" rel="noopener">Instagram</a></li>
         </ul>
       </div>

@@ -22,13 +22,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <title>Nezávazná poptávka | Flexi House</title>
 <meta name="description" content="Napište nám, o jaký modulární dům máte zájem. Ozveme se do 24 hodin s cenou a se vším, co v ní je. Nezávazně a bez placení předem.">
-<link rel="preload" href="fonts/archivo2-lat-sub.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/archivo2-ext-sub.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/instrument-lat-sub.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/instrument-ext-sub.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/satoshi-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/flexi.css?v=53">
 <link rel="stylesheet" href="assets/flexi-poradce.css?v=11">
 <link rel="stylesheet" href="assets/domov.css?v=56">
+<link rel="stylesheet" href="assets/obsah2.css?v=5">
+<link rel="stylesheet" href="assets/dum.css?v=8">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Flexi House","item":"https://flexihouse.cz/"},{"@type":"ListItem","position":2,"name":"Poptávka"}]},{"@type":"ContactPage","name":"Nezávazná poptávka | Flexi House","url":"https://flexihouse.cz/poptavka","description":"Napište nám, o jaký modulární dům máte zájem. Ozveme se do 24 hodin s cenou i s tím, co v ní je. Nezávazně a bez placení předem.","inLanguage":"cs-CZ","publisher":{"@type":"Organization","name":"WINstores, s.r.o."}}]}
 </script>
@@ -79,7 +79,7 @@
   .pk-hned .btn{width:100%}
 }</style>
 </head>
-<body>
+<body class="ob2">
 
 <header class="top">
   <div class="wrap top__in">
@@ -105,7 +105,7 @@
         <a class="md__spoust" href="/katalog" aria-expanded="false" aria-controls="md-domy">Domy</a>
       </span>
       <a href="/konfigurator">Konfigurátor</a>
-      <a href="/poptavka" aria-current="page">Poptávka</a>
+      <a href="/cena">Ceník</a>
       <a href="/kontakt">Kontakt</a>
     </nav>
     <div class="top__end">
@@ -127,39 +127,40 @@
           <span class="kontakt__adr">Sokolovská 612, Litomyšl</span>
         </div>
       </div>
-      <a class="btn btn--sm" href="#formular">Vyplnit poptávku</a>
+      <a class="btn btn--sm" href="#formular">Chci nabídku</a>
       <button class="burger" type="button" aria-label="Otevřít menu"><span></span></button>
     </div>
   </div>
 
   <div class="md__panel" id="md-domy">
     <div class="md__in">
+        <a class="md__dum" href="/vista">
+          <img src="/img/katalog/karta-vista-800w.webp" width="800" height="600" alt="Modulový dům Vista" loading="lazy" fetchpriority="low"
+               srcset="/img/katalog/karta-vista-480w.webp 480w, /img/katalog/karta-vista-800w.webp 800w" sizes="(max-width:1280px) 22vw, 266px">
+          <span class="md__nadpis">Modulový dům Vista</span>
+          <span class="md__sip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
+        </a>
+        <a class="md__dum" href="/tenuta">
+          <img src="/img/katalog/karta-tenuta-800w.webp" width="800" height="600" alt="Modulový dům Tenuta" loading="lazy" fetchpriority="low"
+               srcset="/img/katalog/karta-tenuta-480w.webp 480w, /img/katalog/karta-tenuta-800w.webp 800w" sizes="(max-width:1280px) 22vw, 266px">
+          <span class="md__nadpis">Modulový dům Tenuta</span>
+          <span class="md__sip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
+        </a>
         <a class="md__dum" href="/rozkladaci-dum">
-          <img src="/img/katalog/dum-800w.webp" width="800" height="433" alt="Rozkládací modulární dům s krytou terasou" loading="lazy" fetchpriority="low"
-               srcset="/img/katalog/dum-480w.webp 480w, /img/katalog/dum-800w.webp 800w" sizes="(max-width:1280px) 22vw, 266px">
+          <img src="/img/katalog/karta-dum-800w.webp" width="800" height="600" alt="Rozkládací dům s krytou terasou" loading="lazy" fetchpriority="low"
+               srcset="/img/katalog/karta-dum-480w.webp 480w, /img/katalog/karta-dum-800w.webp 800w" sizes="(max-width:1280px) 22vw, 266px">
           <span class="md__nadpis">Rozkládací dům</span>
           <span class="md__sip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
         </a>
         <a class="md__dum" href="/flexi-office">
-          <img src="/img/katalog/office-800w.webp" width="800" height="621" alt="Kancelářský kontejner" loading="lazy" fetchpriority="low"
-               srcset="/img/katalog/office-480w.webp 480w, /img/katalog/office-800w.webp 800w" sizes="(max-width:1280px) 22vw, 266px">
+          <img src="/img/katalog/karta-office-800w.webp" width="800" height="600" alt="Kancelářský kontejner" loading="lazy" fetchpriority="low"
+               srcset="/img/katalog/karta-office-480w.webp 480w, /img/katalog/karta-office-800w.webp 800w" sizes="(max-width:1280px) 22vw, 266px">
           <span class="md__nadpis">Kancelářský kontejner</span>
           <span class="md__sip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
         </a>
-        <a class="md__dum" href="/poptavka">
-          <img src="/img/katalog/bistro-800w.webp" width="800" height="510" alt="Bistro kontejner s výdejním okénkem" loading="lazy" fetchpriority="low"
-               srcset="/img/katalog/bistro-480w.webp 480w, /img/katalog/bistro-800w.webp 800w" sizes="(max-width:1280px) 22vw, 266px">
-          <span class="md__nadpis">Bistro kontejner</span>
-          <span class="md__sip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
-        </a>
-        <a class="md__dum" href="/dum-na-miru">
-          <img src="/img/katalog/namiru-800w.webp" width="800" height="571" alt="Dvoupodlažní sestava kontejnerů" loading="lazy" fetchpriority="low"
-               srcset="/img/katalog/namiru-480w.webp 480w, /img/katalog/namiru-800w.webp 800w" sizes="(max-width:1280px) 22vw, 266px">
-          <span class="md__nadpis">Dům na míru</span>
-          <span class="md__sip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
-        </a>
       <div class="md__pata">
-        <a class="link" href="/katalog">Prohlédnout celý katalog</a>
+        <a class="link" href="/dum-na-miru">Dům na míru</a>
+        <a class="link" href="/katalog">Celý katalog</a>
       </div>
     </div>
   </div>
@@ -168,13 +169,13 @@
 <div class="menu" id="menu" hidden>
   <a class="menu__link" href="/katalog">Domy</a>
   <a class="menu__link" href="/konfigurator">Konfigurátor</a>
+  <a class="menu__link" href="/cena">Ceník</a>
   <a class="menu__link" href="/kontakt">Kontakt</a>
-  <a class="menu__link" href="/poptavka">Poptávka</a>
   <div class="menu__end">
     <a class="menu__tel" href="tel:+420607321543">607 321 543<small>Dan Prokeš, prodej a nabídky</small></a>
     <a class="menu__tel" href="tel:+420730171909">730 171 909<small>Jan Prokeš, prodej, nabídky, doprava a montáž</small></a>
     <p class="menu__adr">Sokolovská 612, Litomyšl</p>
-    <a class="btn" href="/poptavka">Chci nabídku</a>
+    <a class="btn" href="#formular">Chci nabídku</a>
   </div>
 </div>
 
@@ -209,8 +210,11 @@
             <label for="model">Zájem</label>
             <select id="model" name="model">
               <option>Nevím / poradíte</option>
+              <option>Modulový dům Vista</option>
+              <option>Modulový dům Tenuta</option>
               <option>Rozkládací dům Flexi House</option>
               <option>Flexi Office</option>
+              <option>Bistro kontejner</option>
               <option>Dům na míru</option>
             </select>
           </div>
@@ -412,41 +416,33 @@
       <div>
         <h3>Domy</h3>
         <ul>
+          <li><a href="/vista">Modulový dům Vista</a></li>
+          <li><a href="/tenuta">Modulový dům Tenuta</a></li>
           <li><a href="/rozkladaci-dum">Rozkládací dům</a></li>
-          <li><a href="/flexi-office">Flexi Office</a></li>
+          <li><a href="/flexi-office">Kancelářský kontejner</a></li>
           <li><a href="/dum-na-miru">Dům na míru</a></li>
-          <li><a href="/glamping">Glamping</a></li>
-          <li><a href="/katalog">Katalog</a></li>
-          <li><a href="/konfigurator">Konfigurátor</a></li>
         </ul>
       </div>
       <div>
-        <h3>Společnost</h3>
+        <h3>Informace</h3>
         <ul>
-          <li><a href="/poptavka">Poptávka</a></li>
           <li><a href="/cena">Ceník</a></li>
           <li><a href="/jak-to-probiha">Jak to probíhá</a></li>
           <li><a href="/doprava-a-montaz">Doprava a montáž</a></li>
-          <li><a href="/caste-dotazy">Časté dotazy</a></li>
           <li><a href="/stavebni-povoleni">Stavební povolení</a></li>
-          <li><a href="/celorocni-bydleni">Celoroční bydlení</a>
-            <a href="/obytny-kontejner">Obytný kontejner</a></li>
+          <li><a href="/celorocni-bydleni">Celoroční bydlení</a></li>
+          <li><a href="/obytny-kontejner">Obytný kontejner</a></li>
+          <li><a href="/glamping">Glamping</a></li>
+          <li><a href="/caste-dotazy">Časté dotazy</a></li>
         </ul>
       </div>
       <div>
-        <h3>Ke stažení</h3>
-        <ul class="foot__stah">
-          <li><span class="stah"><span class="stah__ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg></span><span class="stah__t">Technický list rozkládacího domu</span></span></li>
-          <li><span class="stah"><span class="stah__ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg></span><span class="stah__t">Katalog fasád a vybavení</span></span></li>
-          <li><span class="stah"><span class="stah__ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg></span><span class="stah__t">Příprava pozemku a přípojek</span></span></li>
-        </ul>
-        <p class="stah__pozn">Připravujeme</p>
-      </div>
-      <div>
-        <h3>Sociální sítě</h3>
+        <h3>Kontakt</h3>
         <ul>
-          <li><a href="https://www.facebook.com/profile.php?id=61593950803170" target="_blank" rel="noopener">Facebook</a></li>
-          <li><a href="https://www.instagram.com/flexihouse.cz/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="tel:+420607321543">607 321 543</a></li>
+          <li><a href="mailto:info@flexihouse.cz">info@flexihouse.cz</a></li>
+          <li><a href="/kontakt">Showroom v Litomyšli</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61593950803170" target="_blank" rel="noopener">Facebook</a> a <a href="https://www.instagram.com/flexihouse.cz/" target="_blank" rel="noopener">Instagram</a></li>
         </ul>
       </div>
     </div>
