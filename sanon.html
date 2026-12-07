@@ -133,11 +133,15 @@ a{color:var(--link)}
 .zpr__hl time{font-size:.74rem;color:var(--muted)}
 .zpr__t{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:2px}
 .zpr__mail{margin-top:5px;border:1px solid var(--line);border-radius:8px;overflow:hidden;max-width:720px}
-.zpr__mail-h{display:flex;gap:8px;align-items:center;padding:7px 12px;background:var(--bg);border-bottom:1px solid var(--line2);font-size:.82rem;color:var(--muted)}
-.zpr__mail-h b{color:var(--ink);font-weight:700;font-size:.9rem;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zpr__mail-h{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;padding:7px 12px;background:var(--bg);border-bottom:1px solid var(--line2);font-size:.82rem;color:var(--muted)}
+.zpr__mail-h b{color:var(--ink);font-weight:700;font-size:.9rem;flex:1 1 150px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .zpr__mail-h svg{width:14px;height:14px;flex:none}
 .zpr__mail-t{padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
 .zpr__mail .prilohy{padding:0 12px 10px;margin:0}
+.zpr__navrh textarea{display:block;width:100%;border:0;resize:vertical;padding:10px 12px;background:transparent;line-height:1.5}
+.zpr__navrh textarea:focus{outline:0}
+.zpr__navrh-p{display:flex;gap:6px;justify-content:flex-end;padding:8px 12px;border-top:1px solid var(--line2);background:var(--bg)}
+.zpr .ava--claude svg{width:16px;height:16px}
 .zpr__mail-t.je-dlouhy{max-height:190px;overflow:hidden;position:relative}
 .zpr__mail-t.je-dlouhy::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(rgba(255,255,255,0),#fff)}
 .vic{border:0;background:none;color:var(--link);font-weight:600;font-size:.84rem;padding:6px 12px 8px;cursor:pointer}
@@ -148,6 +152,9 @@ a{color:var(--link)}
 .side__sync button{border:0;background:none;color:inherit;padding:0 2px;cursor:pointer;display:inline-grid;place-items:center}
 .side__sync button svg{width:13px;height:13px}
 .side__sync button:hover{color:#fff}
+.side__sync select{background:transparent;border:0;color:#fff;font-weight:600;font-size:.76rem;padding:0;margin-left:auto;max-width:112px;cursor:pointer}
+.side__sync select option{color:var(--ink)}
+.side__sync > svg{width:13px;height:13px;flex:none}
 .side__sync .tocka{width:11px;height:11px;border-color:rgba(255,255,255,.2);border-top-color:#fff}
 .toast button{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:6px;padding:3px 10px;margin-left:10px;font-weight:600;font-size:.84rem}
 .toast.je-on{pointer-events:auto}
@@ -447,6 +454,7 @@ select.pole{padding-right:26px;appearance:none;background:var(--card) url("data:
   <aside class="side">
     <div class="ws"><div class="ws__n"><span>Flexi House</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></div><button class="ib" data-okno="novy" title="Nový zákazník"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
     <div class="side__scroll" id="side"></div>
+    <div class="side__sync" id="side-odp"></div>
     <div class="side__sync" id="side-sync"></div>
     <div class="side__ja"><span class="ava" id="ja-ava"></span><span class="tec"></span><select id="ja" aria-label="Přihlášený uživatel"></select></div>
   </aside>
@@ -532,7 +540,7 @@ const pozorZak = z => aktivni(z) && (S.pripominky.some(p => p.zak === z.id && !p
 const nepr = z => S.zpravy.filter(m => m.zak === z.id && m.nove).length;
 const oriznout = t => { const v = [/\n\s*On .{3,120}wrote:\s*\n/, /\n[^\n]{0,160}napsal\(?a?\)?:\s*(\n|$)/, /\n-----\s*(Original Message|Původní zpráva)\s*-----/i, /\n>\s/]; let k = -1; for (const r of v) { const i = t.search(r); if (i > 40 && (k < 0 || i < k)) k = i; } return k > 0 ? t.slice(0, k).trim() : t; };
 const odkazy = t => esc(t).replace(/(https?:\/\/[^\s<)]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/(^|[\s(])((?:\+420\s?)?\d{3}\s?\d{3}\s?\d{3})(?=$|[\s).,;])/g, (m, p, c) => `${p}<a href="tel:${c.replace(/\s/g, '')}">${c}</a>`);
-const jmenoKdo = k => k === 'gmail' ? 'Flexi House (z Gmailu)' : LIDE[k] || k;
+const jmenoKdo = k => k === 'gmail' ? 'Flexi House (z Gmailu)' : k === 'asistent' ? 'Asistent' : LIDE[k] || k;
 
 function kdy(iso, jenDen){
   const x = new Date(iso);
@@ -561,7 +569,7 @@ async function api(cesta, metoda, telo){
 async function nacti(tise){
   try {
     const d = await api('stav');
-    S.ja = d.kdo; S.google = d.google; S.claude = d.claude; S.whisper = d.whisper;
+    S.ja = d.kdo; S.google = d.google; S.claude = d.claude; S.whisper = d.whisper; S.odpovedi = d.odpovedi || 'vypnuto';
     S.zakaznici = d.zakaznici.map(z => ({...z, majitel: z.majitel || null}));
     S.dodavatele = d.dodavatele;
     S.zpravy = d.zpravy.map(m => ({...m, zak: m.zak_id, dod: m.dod_id}));
@@ -596,11 +604,15 @@ async function synchronizuj(){
       if (!r.zbyva) break;
     }
     S.syncKdy = new Date();
+    if (S.claude && S.odpovedi !== 'vypnuto') { try { for (let i = 0; i < 4; i++) { const r = await api('odpovedi', 'POST'); if (r.zakaznik) await nacti(true); if (!r.cekajici) break; } } catch (e) { console.warn('odpovedi', e.message); } }
     const nove = S.zpravy.filter(m => m.nove && m.typ === 'mail' && !pred.has(m.id) && !(S.kanal && (m.zak === S.kanal || m.dod === S.kanal)));
     if (nove.length && !prvni) { const m = nove[0]; const kdo = m.zak ? zak(m.zak) : dod(m.dod); if (kdo) toast(nove.length === 1 ? `Nový mail: ${kdo.jmeno || kdo.nazev}, ${m.predmet}` : `${nove.length} nové maily, první od ${kdo.jmeno || kdo.nazev}`, { text: 'Otevřít', fn: () => otevriKanal(m.zak ? 'zak' : 'dod', m.zak || m.dod) }); }
   } catch (e) { console.warn('sync', e.message); toast('Pošta se nenačetla: ' + e.message); } finally { syncBezi = false; S.syncBezi = false; kresliSync(); }
 }
 function kresliSync(){
+  const odp = $('#side-odp');
+  if (odp) odp.innerHTML = S.claude ? `${ik('jiskra')}První odpovědi<select id="odp-rezim" aria-label="Kdo píše první odpověď na poptávku">${[['vypnuto', 'píšeme sami'], ['navrh', 'asistent navrhne'], ['auto', 'asistent pošle']].map(([k, t]) => `<option value="${k}" ${S.odpovedi === k ? 'selected' : ''}>${t}</option>`).join('')}</select>` : '';
+  if (odp) odp.style.display = S.claude ? '' : 'none';
   const el = $('#side-sync'); if (!el) return;
   const kdyT = S.syncKdy ? (Date.now() - S.syncKdy < 90000 ? 'před chvílí' : 'před ' + Math.round((Date.now() - S.syncKdy) / 60000) + ' min') : 'zatím ne';
   el.innerHTML = S.google ? `${S.syncBezi ? '<span class="tocka"></span>Stahuji poštu' : 'Pošta načtená ' + kdyT}<button data-sync title="Načíst poštu teď" style="margin-left:auto">${ik('obnovit')}</button>` : 'Pošta není napojená';
@@ -760,14 +772,15 @@ function otevriSoubor(klic){
 function zpravaHtml(m, jmenoKanalu, kompakt){
   if (m.typ === 'sys') return `<div class="zpr zpr--sys"><span><b>${esc(jmenoKdo(m.kdo))}</b> ${m.text} <time>${casJen(m.kdy)}</time></span></div>`;
   const kdo = m.kdo ? jmenoKdo(m.kdo) : m.typ === 'web' ? 'Web flexihouse.cz' : jmenoKanalu;
-  const av = m.kdo && LIDE[m.kdo] ? ava(m.kdo) : m.kdo === 'gmail' || m.typ === 'web' ? `<span class="ava ava--web">${ik(m.typ === 'web' ? 'web' : 'posta')}</span>` : ava(null, jmenoKanalu);
+  if (m.typ === 'navrh') return `<div class="zpr"><span class="ava ava--claude">${ik('jiskra')}</span><div><div class="zpr__hl"><b>Asistent</b><span class="pil pil--zavolat">Návrh, neodesláno</span><time>${casJen(m.kdy)}</time></div><div class="zpr__mail zpr__navrh"><div class="zpr__mail-h">${ik('posta')}<b>${esc(m.predmet)}</b><span>půjde z info@ s podpisem Jana Prokeše</span></div><textarea id="navrh-${m.id}" data-stop rows="${Math.min(18, Math.max(4, Math.ceil((m.text || '').length / 95) + (m.text || '').split('\n').length - 1))}">${esc(m.text)}</textarea><div class="zpr__navrh-p"><button class="btn btn--sv" data-navrh-zahodit="${m.id}">Zahodit</button><button class="btn" data-navrh-odeslat="${m.id}">${ik('poslat')}Odeslat</button></div></div></div><div class="zpr__akce"></div></div>`;
+  const av = m.kdo === 'asistent' ? `<span class="ava ava--claude">${ik('jiskra')}</span>` : m.kdo && LIDE[m.kdo] ? ava(m.kdo) : m.kdo === 'gmail' || m.typ === 'web' ? `<span class="ava ava--web">${ik(m.typ === 'web' ? 'web' : 'posta')}</span>` : ava(null, jmenoKanalu);
   const akce = [];
   if (m.typ === 'mail' && !m.kdo && S.typKanalu === 'zak') akce.push(`<button data-odpovedet="${esc(m.predmet)}" data-thread="${esc(m.thread_id || '')}">${ik('odpoved')}Odpovědět</button>`);
   if (m.typ !== 'web') akce.push(`<button data-pripomenout="${m.id}">${ik('zvon')}Připomenout zítra</button>`);
   const telo = m.typ === 'mail'
-    ? (() => { const txt = oriznout(m.text || ''); const dlouhy = txt.length > 700 && !S.rozbaleno[m.id]; return `<div class="zpr__mail"><div class="zpr__mail-h">${ik('posta')}<b>${esc(m.predmet)}</b><span>${m.kdo ? 'odesláno z info@' : 'přišlo na info@'}</span></div><div class="zpr__mail-t ${dlouhy ? 'je-dlouhy' : ''}">${odkazy(txt)}</div>${dlouhy ? `<button class="vic" data-rozbal="${m.id}">Zobrazit celý mail</button>` : ''}${prilohyHtml(m)}</div>`; })()
+    ? (() => { const txt = oriznout(m.text || ''); const dlouhy = txt.length > 700 && !S.rozbaleno[m.id]; return `<div class="zpr__mail"><div class="zpr__mail-h">${ik('posta')}<b>${esc(m.predmet)}</b><span>${m.kdo === 'asistent' ? 'odesláno z info@ s podpisem Jana Prokeše' : m.kdo ? 'odesláno z info@' : 'přišlo na info@'}</span></div><div class="zpr__mail-t ${dlouhy ? 'je-dlouhy' : ''}">${odkazy(txt)}</div>${dlouhy ? `<button class="vic" data-rozbal="${m.id}">Zobrazit celý mail</button>` : ''}${prilohyHtml(m)}</div>`; })()
     : `${m.text ? `<div class="zpr__t">${odkazy(m.text)}</div>` : ''}${prilohyHtml(m)}`;
-  const co = m.typ === 'hovor' ? `<span class="pil pil--${m.vysledek}">${ik('hovor')}${VYSLEDKY[m.vysledek] || ''}</span>` : '';
+  const co = m.typ === 'hovor' ? `<span class="pil pil--${m.vysledek}">${ik('hovor')}${VYSLEDKY[m.vysledek] || ''}</span>` : m.typ === 'mail' && m.kdo === 'asistent' ? `<span class="pil pil--zavolat">${ik('jiskra')}Psal asistent, zákazník to neví</span>` : '';
   if (kompakt) return `<div class="zpr zpr--kompakt"><span class="cas">${casJen(m.kdy)}</span><div>${co ? `<div class="zpr__hl">${co}</div>` : ''}${telo}</div><div class="zpr__akce">${akce.join('')}</div></div>`;
   return `<div class="zpr">${av}<div><div class="zpr__hl"><b>${esc(kdo)}</b>${co}<time>${casJen(m.kdy)}</time></div>${telo}</div><div class="zpr__akce">${akce.join('')}</div></div>`;
 }
@@ -1086,6 +1099,8 @@ document.addEventListener('click', async e => {
   if (ds.setStav !== undefined) { $('#menu').classList.remove('je-on'); zkus(() => api('zakaznik', 'PATCH', { id: +ds.pro, stav: ds.setStav })); return; }
   if (ds.rozbal) { S.rozbaleno[ds.rozbal] = true; const tok = $('#tok'); const st = tok ? tok.scrollTop : 0; vykresli(); if ($('#tok')) $('#tok').scrollTop = st; return; }
   if ('sync' in ds) { synchronizuj(); return; }
+  if (ds.navrhZahodit) { zkus(() => api('odpovedi', 'PUT', { id: +ds.navrhZahodit, akce: 'zahodit' }), 'Návrh zahozen'); return; }
+  if (ds.navrhOdeslat) { const pole = $('#navrh-' + ds.navrhOdeslat); t.disabled = true; zkus(() => api('odpovedi', 'PUT', { id: +ds.navrhOdeslat, akce: 'odeslat', text: pole ? pole.value : '' }), 'Odesláno'); return; }
   if ('vsePrecteno' in ds) { S.zpravy.forEach(m => m.nove = false); vykresli(); zkus(() => api('zprava', 'PATCH', { precteno: true, vse: true }), 'Vše označené jako přečtené'); return; }
   if (ds.jeDod) { $('#menu').classList.remove('je-on'); const z = zak(+ds.jeDod); const co = prompt(`Co ${z.jmeno} dodává? (např. doprava, jeřáb, okna)`, ''); if (co === null) return; S.kanal = null; zkus(async () => { const r = await api('zakaznik', 'PATCH', { id: z.id, na_dodavatele: true, co }); await nacti(true); otevriKanal('dod', r.dod_id); }, 'Přesunuto k dodavatelům'); return; }
   if (ds.neniZak) { $('#menu').classList.remove('je-on'); const z = zak(+ds.neniZak); if (!confirm(`Skrýt ${z.jmeno}? Maily zůstanou v Gmailu, ale z Šanonu zmizí a z téhle adresy se už nic nezaloží.`)) return; S.kanal = null; zkus(() => api('zakaznik', 'DELETE', { id: z.id }), 'Skryto'); return; }
@@ -1125,6 +1140,12 @@ document.addEventListener('click', async e => {
 });
 
 document.addEventListener('change', async e => {
+  if (e.target.id === 'odp-rezim') {
+    const rezim = e.target.value;
+    if (rezim === 'auto' && !confirm('Asistent začne na nové poptávky a dotazy odpovídat sám, e-mailem z info@flexihouse.cz s podpisem Jana Prokeše. Zákazník nepozná, že psal asistent. Zapnout?')) { kresliSync(); return; }
+    try { await api('odpovedi', 'PATCH', { rezim }); S.odpovedi = rezim; toast({ vypnuto: 'První odpovědi píšete sami', navrh: 'Asistent bude chystat návrhy odpovědí', auto: 'Asistent odpovídá na nové poptávky sám' }[rezim]); } catch (er) { toast(er.message); }
+    kresliSync(); return;
+  }
   const ds = e.target.dataset;
   if (e.target.id === 'skl-soubor' || e.target.id === 'skl-foto' || e.target.id === 'skl-galerie') { S.text = $('#skl-text')?.value || ''; const foto = e.target.id === 'skl-foto';
     S.prilohy.push(...[...e.target.files].map(f => ({n: foto ? 'foto-' + new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '') + '.jpg' : f.name, foto, file: f, u: /^image\//.test(f.type) ? URL.createObjectURL(f) : null}))); vykresli(); return; }

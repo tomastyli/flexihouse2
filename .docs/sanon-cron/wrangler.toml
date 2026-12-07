@@ -1,0 +1,10 @@
+name = "flexihouse-sanon-cron"
+main = "index.js"
+compatibility_date = "2026-01-01"
+account_id = "3d2387ff6d1be6ec4a82d28b306b42bb"
+
+[triggers]
+crons = ["*/3 * * * *"]
+
+[observability]
+enabled = true

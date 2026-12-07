@@ -1,6 +1,6 @@
 import { json, chranene, nastaveni, ulozNastaveni, pridejZpravu } from './_sanon.js';
 
-async function importPoptavek(env) {
+export async function importPoptavek(env) {
   const od = Number(await nastaveni(env, 'posledni_poptavka')) || 0;
   const { results } = await env.DB.prepare('SELECT * FROM poptavky WHERE id > ? ORDER BY id LIMIT 50').bind(od).all();
   for (const p of results) {
@@ -47,6 +47,7 @@ export const onRequestGet = chranene(async ({ env, kdo }) => {
     zakazky: zkz.results,
     google: !!(env.GOOGLE_REFRESH_TOKEN),
     claude: !!env.ANTHROPIC_API_KEY,
+    odpovedi: (await nastaveni(env, 'odpovedi_rezim')) || 'vypnuto',
     whisper: !!(env.OPENAI_API_KEY || env.AI)
   });
 });
