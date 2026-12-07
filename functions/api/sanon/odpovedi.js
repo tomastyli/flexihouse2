@@ -77,7 +77,7 @@ export function vyberCekajici(zakaznici, zpravy, od, nyni) {
 
 export function sestavDotaz(zak, vlakno) {
   const radky = vlakno.filter(m => m.typ !== 'sys').slice(-8).map(m => {
-    const kdo = m.kdo === 'asistent' ? 'ASISTENT (ty)' : m.typ === 'web' ? 'WEB (formulář vyplněný zájemcem)' : 'ZÁJEMCE';
+    const kdo = m.kdo === 'asistent' ? 'ASISTENT (ty)' : m.typ === 'web' ? 'WEB (formulář vyplněný zájemcem)' : m.typ !== 'mail' ? 'INTERNÍ POZNÁMKA (zájemce ji nevidí)' : m.kdo ? 'FLEXI HOUSE (mail od člověka z firmy)' : 'ZÁJEMCE';
     return `${kdo}, ${m.kdy.slice(0, 16).replace('T', ' ')}${m.predmet ? ', předmět: ' + m.predmet : ''}\n${(m.text || '').slice(0, 2500)}`;
   });
   const web = (() => { try { return typeof zak.web === 'string' ? JSON.parse(zak.web) : zak.web; } catch { return null; } })();
@@ -95,11 +95,11 @@ export function predmetPro(zak, posledni) {
   return 'Vaše poptávka' + (web && web.model ? ': ' + web.model : '');
 }
 
-async function napis(env, zak, vlakno) {
+async function napis(env, zak, vlakno, pokyn) {
   const { data } = await claude(env, {
     max_tokens: 700, json: true,
     system: SYSTEM + '\n\n# ZNALOSTNÍ BÁZE\n\n' + BAZE + '\n\n' + DOMY + '\n\n' + REZERVACE,
-    messages: [{ role: 'user', content: sestavDotaz(zak, vlakno) }]
+    messages: [{ role: 'user', content: sestavDotaz(zak, vlakno) + (pokyn ? '\n\nPokyn od člověka z Flexi House k této odpovědi: ' + pokyn + '\nPokyn má přednost před pravidly o délce a o tom, na co se ptát. Fakta v něm ber jako daná, i když v bázi nejsou. Když pokyn říká odpovědět, odpověz (odpovedet = true).' : '') }]
   });
   const text = ucesej(data.text);
   const odpovedet = data.odpovedet !== false;
@@ -176,6 +176,26 @@ export async function odpovez(env) {
   } finally {
     await ulozNastaveni(env, 'odpovedi_bezi', '0');
   }
+}
+
+export async function navrhni(env, zakId, kdo, pokyn) {
+  const z = await env.DB.prepare('SELECT * FROM s_zakaznici WHERE id = ?').bind(Number(zakId)).first();
+  if (!z) throw new Error('Tenhle zákazník v Šanonu není.');
+  if (!/.+@.+\..+/.test(z.email || '')) throw new Error(`${z.jmeno} nemá v Šanonu e-mail, není kam psát.`);
+  const { results: vlakno } = await env.DB.prepare(
+    "SELECT id, kdy, zak_id, typ, kdo, text, predmet, thread_id FROM s_zpravy WHERE zak_id = ? AND typ IN ('web', 'mail', 'hovor', 'pozn') ORDER BY kdy, id"
+  ).bind(z.id).all();
+  const dosle = vlakno.filter(prichozi);
+  if (!dosle.length && !pokyn) throw new Error(`${z.jmeno} nám zatím nic nenapsal. Napiš mi, co mu mám poslat.`);
+  const o = await napis(env, z, vlakno, pokyn);
+  if (!o.odpovedet) return { id: z.id, jmeno: z.jmeno, odpovedet: false, shrnuti: o.shrnuti };
+  const posledni = dosle[dosle.length - 1] || { typ: 'web' };
+  const predmet = predmetPro(z, posledni);
+  const sVlaknem = vlakno.filter(m => m.typ === 'mail' && m.thread_id).pop();
+  await env.DB.prepare("DELETE FROM s_zpravy WHERE zak_id = ? AND typ = 'navrh'").bind(z.id).run();
+  await pridejZpravu(env, { zak_id: z.id, typ: 'navrh', kdo: 'asistent', text: o.text, predmet, thread_id: sVlaknem ? sVlaknem.thread_id : null, od_adresa: z.email, nove: 1 });
+  await sysZprava(env, z.id, kdo, 'si nechal od asistenta připravit návrh odpovědi');
+  return { id: z.id, jmeno: z.jmeno, odpovedet: true, text: o.text, predmet, predat: o.predat, jmenoVTextu: o.jmeno };
 }
 
 async function krokSync(env) {
